@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
- <tittle>Timer de Treino</tittle>
+ <title>Timer de Treino</title>
                    
  <style>
     * {
@@ -20,7 +20,7 @@
     color: #ffffff;
      }
     .app {
-    width: 92%
+    width: 92%;
     max-width: 360px;
     padding: 24px;
     border-radius: 24px;
@@ -66,6 +66,145 @@
     cursor: pointer;
     touch-action: manipulation;
   }
+.atalhos button:active {
+  background-color: #303646;
+}
+.personalizado {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.personalizado input {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid #2d3340;
+  background-color: #12141a;
+  color: #ffffff;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+}
+.personalizado input:focus {
+  border-color: #00e676;
+}
+.btn-definir {
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: none;
+  background-color: #2d3340;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.controles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.btn-ação {
+  height: 60px;
+  border-radius: 14px;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s, opacity 0.1s;
+}
+.btn-ação:active {
+  transform: scale(0.97);
+}
+
+#btnPrincipal {
+  background-color: #00e676;
+  color: #0a0c0e;
+}
+#btnPrincipal.pausar {
+  background-color: #ffb300;
+  color: #0a0c0e;
+}
+.btn-zerar {
+  background-color: #262a35;
+  color: #ff5252;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="titulo">Timer de Treino</div>
+  <div id="display">01:00</div>
+
+  <div class="atalhos">
+    <button onclick="definirTempo(30)">30s</button>
+    <button onclick="definirTempo(45)">45s</button>
+    <button onclick="definirTempo(60)">1m</button>
+    <button onclick="definirTempo(90)">1m30</button>
+    <button onclick="definirTempo(120)">2m</button>
+  </div>
+
+  <div class="personalizado">
+    <input type="number" id="inputMin" placeholder="min" min="0" max="99">
+    <input type="number" id="inputSeg" placeholder="Seg" min="0" max="59">
+    <button class="btn-definir" onclick="definirPersonalizado()">OK</button>
+  </div>
+
+  <div class="controles">
+    <button id="btnPrincipal" class="btn-ação" onclick="alternarTimer()">Iniciar</button>
+    <button class="btn-ação btn-zerar" onclick="zerar()">Zerar</button>
+  </div>
+</div>
+
+<script>
+  let tempoTotal = 60;
+  let temporestante = 60;
+  let intervalo = null;
+  let wakeLock = null;
+
+  const display = document.getElementById('display');
+  const btnPrincipal = document.getElementById('btnPrincipal');
+
+  function atualizarTela() {
+    const minutos = Math.floor(tempoRestante / 60);
+    const segundos = tempoRestante % 60;
+    display.textContent =
+    String(minutos).padStart(2,'0') + ':' +
+    String(segundos).padStart(2,'0');
+
+    //Fica vermelho nos últimos 5 segundos
+    if (tempoRestante > 0 && tempoRestante <= 5) {
+      display.classList.add('acabando');
+    } else {
+      display.classList.remove('acabando');
+    }
+  }
+
+  function definirTempo(segundos) {
+    pausar();
+    tempoTotal = segundos;
+    tempoRestante = segundos;
+    atualizarTela();
+  }
+
+  function definirPersonalizado() {
+    const min = parseInt(document.getElementById('inputMin').value) || 0;
+    const seg = parseInt(document.getElementById('inputSeg').value) || 0;
+    const total = (min * 60) + seg;
+
+    if (total > 0) {
+      definirTempo(total);
+      document.getElementById('inputMin').value = '';
+      document.getElementById('inputSeg').value = '';
+    }
+  }
+  async function alternarTimer() {
+
+
+
 
 
 
