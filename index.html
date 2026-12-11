@@ -202,6 +202,61 @@
     }
   }
   async function alternarTimer() {
+    if (intervalo !== null) {
+      pausar();
+    } else {
+      if ( tempoRestante <= 0) {
+       tempoRestante = tempoTotal;
+    }
+    if (tempoRestante <= 0) return;
+  
+  btnPrincipal.textContent = 'pausar';
+  btnPrincipal.calssList.add('pausar');
+  manterTelaAtiva();
+
+  intervalo = setInterval(() => {
+    tempoRestante --;
+    atualizarTela();
+
+    if (tempoRestante <= 0) {
+      pausar();
+      finalizarAlerta();
+    }
+  }, 1000);
+}
+  }
+
+ function pauar() {
+  clearInterval(intervalo);
+  intervalo = null;
+  btnPrincipal.textContent = 'Iniciar';
+  btnPrincipal.classList.remove('pausar');
+  liberarTela();
+ }
+
+ function zerar() {
+  pausar();
+  tempoRestante = tempoTotal;
+  atualizarTela();
+ }
+ function finalizarAlerta() {
+  // vibra o celular (funciona no android)
+  if (navigator.vibrate) {
+    navigator.vibrate([300,150,300,150,500]);
+  }
+
+  // toca 3 bipes sonoros seguidos
+  try {
+    const.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    [0,0.25, 0.5].forEach((atraso) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+
+
+
+
+
 
 
 
