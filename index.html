@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Timer Treino">
  <title>Timer de Treino</title>
                    
  <style>
@@ -29,7 +32,7 @@
     border: 1px solid #262a35;
     text-align: center;
     }
-    .tittle {
+    .titulo {
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -161,7 +164,7 @@
 
 <script>
   let tempoTotal = 60;
-  let temporestante = 60;
+  let tempoRestante = 60;
   let intervalo = null;
   let wakeLock = null;
 
@@ -211,7 +214,7 @@
     if (tempoRestante <= 0) return;
   
   btnPrincipal.textContent = 'pausar';
-  btnPrincipal.calssList.add('pausar');
+  btnPrincipal.classList.add('pausar');
   manterTelaAtiva();
 
   intervalo = setInterval(() => {
@@ -226,7 +229,7 @@
 }
   }
 
- function pauar() {
+ function pausar() {
   clearInterval(intervalo);
   intervalo = null;
   btnPrincipal.textContent = 'Iniciar';
@@ -247,11 +250,39 @@
 
   // toca 3 bipes sonoros seguidos
   try {
-    const.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     [0,0.25, 0.5].forEach((atraso) => {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
+      osc.frequency.setValueAtTime(980, audioCtx.currentTime + atraso);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime + atraso);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + atraso);
+      osc.stop(audioCtx.currentTime + atraso + 0.18);
+    })
+  } catch (e) {}
+}
+async function manterTelaAtiva() {
+  try {
+    if ('wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen');
+    }
+  } catch (err) {}
+}
+function liberarTela() {
+  if (wakeLock !== null) {
+    wakeLock.release();
+    wakeLock = null;
+  }
+}
+</script>
+</body>
+</html>
+
+
+
 
 
 
