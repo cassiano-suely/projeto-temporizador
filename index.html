@@ -57,7 +57,7 @@
     }
     .series-btns button {
       height: 32px;
-      min-width: 32px
+      min-width: 32px;
       padding: 0 10px;
       border: none;
       border-radius: 8px;
@@ -67,6 +67,7 @@
       cursor: pointer;
       touch-action: manipulation;
     }
+    
 
 
   #display {
@@ -171,6 +172,18 @@
 <div class="app">
   <div class="titulo">Timer de Treino</div>
   <div id="display">01:00</div>
+
+  <div class="series-bar">
+    <span id="textoSeries">Séries: 0</span>
+    <div class="series-btns">
+      <button onclick="mudarSerie(-1)">-</button>
+      <button onclick="mudarSerie(1)">+</button>
+      <button onclick="zerarSeries()">Zerar</button>
+    </div>
+  </div>
+
+
+
 
   <div class="atalhos">
     <button onclick="definirTempo(30)">30s</button>
@@ -306,6 +319,25 @@ function liberarTela() {
   if (wakeLock !== null) {
     wakeLock.release();
     wakeLock = null;
+
+    let series = Number(localStorage.getItem('timer_series')) || 0;
+    const textoSeries = document.getElementById('textSeries');
+    atualizarSeries();
+
+    function atualizarSeries() {
+      textoSeries.textContent =`Séries: $(series)`;
+    }
+    function mudarSerie(delta) {
+      series = Math.max(0, series + delta);
+      localStorage.setItem('timer_series', series);
+      atualizarSeries();
+    }
+    function zerarSeries() {
+      series = 0;
+      localStorage.setItem('timer_series', series);
+      atualizarSeries();
+    }
+
   }
 }
 </script>
