@@ -321,11 +321,11 @@ function liberarTela() {
     wakeLock = null;
 
     let series = Number(localStorage.getItem('timer_series')) || 0;
-    const textoSeries = document.getElementById('textSeries');
+    const textoSeries = document.getElementById('textoSeries');
     atualizarSeries();
 
     function atualizarSeries() {
-      textoSeries.textContent =`Séries: $(series)`;
+      textoSeries.textContent =`Séries: ${series}`;
     }
     function mudarSerie(delta) {
       series = Math.max(0, series + delta);
