@@ -43,7 +43,7 @@
       display:flex;
       align-items: center;
       justify-content: space-between;
-      background-color: #2d3340;
+      background-color: #12141a;
       border: 1px solid #2d3340;
       border-radius: 10px;
       padding: 6px 10px;
@@ -51,7 +51,7 @@
       font-size: 14px;
       font-weight: 600;
     }
-    .series-btn {
+    .series-btns {
       display: flex;
       gap: 6px;
     }
@@ -319,6 +319,8 @@ function liberarTela() {
   if (wakeLock !== null) {
     wakeLock.release();
     wakeLock = null;
+  }
+}
 
     let series = Number(localStorage.getItem('timer_series')) || 0;
     const textoSeries = document.getElementById('textoSeries');
@@ -327,7 +329,7 @@ function liberarTela() {
     function atualizarSeries() {
       textoSeries.textContent =`Séries: ${series}`;
     }
-    
+
     function mudarSerie(delta) {
       series = Math.max(0, series + delta);
       localStorage.setItem('timer_series', series);
@@ -339,8 +341,8 @@ function liberarTela() {
       atualizarSeries();
     }
 
-  }
-}
+  
+
 </script>
 </body>
 </html>
