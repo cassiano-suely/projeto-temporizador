@@ -327,6 +327,7 @@ function liberarTela() {
     function atualizarSeries() {
       textoSeries.textContent =`Séries: ${series}`;
     }
+    
     function mudarSerie(delta) {
       series = Math.max(0, series + delta);
       localStorage.setItem('timer_series', series);
